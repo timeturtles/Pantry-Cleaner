@@ -1,0 +1,1462 @@
+# Which ingredients can stand in for which, when "Match similar ingredients" is on.
+#
+# Each [food."X"] lists other ingredients by how they relate to X:
+#
+#   equal   the same thing by another name.          X <-> it, and they share all links
+#   forms   a usual version of X.                    X <-> it, but forms don't match each other
+#                                                    (chicken <-> breast, but thigh is not breast)
+#   kinds   a specific X.                            it -> X only (cheddar works as "cheese")
+#   makes   something X can be turned into.          X -> it only (an egg gives you an egg white)
+#
+# Links follow on downwards or upwards, but never down-then-up or up-then-down.
+#
+# Patterns:  [a|b] is optional,  (a|b) is required,  {name} comes from [words].
+# Write names in the singular, plurals are found automatically.
+#
+# After editing:  python hierarchy.py        (checks the rules)
+#                 python export_web.py       (updates the website)
+#
+# Deliberately NOT linked, because the swap can ruin a dish or hurt someone:
+#   plant milks and milk, margarine and butter, peanut or sesame oil and other oils,
+#   peanuts and nuts, imitation crab and crab, gluten-free anything and its regular version,
+#   self-rising and plain flour, garlic powder and garlic, ground coriander and cilantro.
+
+[words]
+size = "[small|medium|large|extra large|extra-large|jumbo]"
+cut = "[chopped|diced|sliced|minced|cubed|shredded|grated]"
+lean = "[lean|extra lean|extra-lean]"
+bare = "[boneless|skinless|boneless skinless|skinless boneless|boneless, skinless]"
+light = "(light|lite|low-fat|low fat|lowfat|reduced-fat|reduced fat|fat-free|fat free|nonfat|non-fat)"
+salty = "(low sodium|low-sodium|reduced-sodium|reduced sodium|fat-free|fat free|low-fat|reduced-fat|fat-free low-sodium|low-sodium low-fat|reduced-sodium fat-free)"
+
+# ---------- poultry ----------
+
+[food."chicken"]
+equal = ["chicken meat", "raw chicken"]
+forms = [
+  "chicken breast", "chicken thigh", "chicken piece", "chicken tenders",
+  "(boneless|skinless|boneless skinless) chicken", "chicken fillet",
+]
+kinds = [
+  "chicken (wings|leg|drumstick|leg quarters)", "(whole|roasting|frying|broiler-fryer) chicken",
+]
+makes = ["cooked chicken"]
+
+[food."chicken breast"]
+equal = [
+  "{bare} chicken breast [half|halves|fillet]", "whole chicken breast", "chicken cutlet",
+]
+forms = ["chicken breast tenders", "chicken tenderloins"]
+makes = ["cooked chicken", "(cooked|grilled) {bare} chicken breast"]
+
+[food."chicken thigh"]
+equal = ["{bare} chicken thigh [fillet]"]
+makes = ["cooked chicken"]
+
+[food."chicken piece"]
+equal = ["chicken parts", "skinless chicken piece"]
+
+[food."chicken tenders"]
+equal = ["chicken tender"]
+
+[food."cooked chicken"]
+equal = ["cooked {cut} chicken"]
+kinds = [
+  "(cooked|grilled) {bare} chicken breast", "rotisserie-cooked chicken", 
+]
+
+[food."turkey"]
+forms = ["turkey breast"]
+kinds = ["whole turkey"]
+makes = ["cooked turkey"]
+
+[food."ground turkey"]
+equal = ["{lean} ground turkey"]
+forms = ["ground turkey breast"]
+
+# ---------- beef, pork, lamb ----------
+
+[food."ground beef"]
+equal = [
+  "{lean} (ground beef|hamburger|hamburger meat|minced beef|beef mince)",
+  "{lean} ground (chuck|round|sirloin)",
+]
+
+[food."beef"]
+equal = ["lean beef"]
+forms = ["stewing beef"]
+kinds = ["beef (roast|steak|chuck|brisket|tenderloin|sirloin)", "round steak", "flank steak"]
+
+[food."stewing beef"]
+equal = ["[lean] (beef stew meat|stew meat|stewing beef|beef stewing meat)"]
+
+[food."steak"]
+equal = ["beef steak"]
+kinds = [
+  "[boneless] [beef] (sirloin|top sirloin|flank|round|top round|skirt|chuck|rump|rib eye|rib-eye) steak",
+  "new york strip steak", "beef tenderloin steak", "filet mignon",
+]
+
+[food."beef roast"]
+equal = ["boneless beef roast"]
+kinds = ["[boneless] [beef] (chuck|rump) roast", "pot roast"]
+
+[food."pork"]
+equal = ["[lean] (pork|boneless pork)"]
+forms = ["pork chop", "pork tenderloin", "pork loin"]
+kinds = ["pork (shoulder|butt|roast|steak)"]
+
+[food."pork chop"]
+equal = ["[boneless|lean|center-cut|boneless center cut] pork [loin] chop"]
+
+[food."pork tenderloin"]
+equal = ["pork fillet"]
+
+[food."pork loin"]
+equal = ["boneless pork loin"]
+forms = ["[boneless] pork loin roast"]
+
+[food."pork shoulder"]
+equal = ["[boneless] pork (shoulder|butt)"]
+
+[food."ground pork"]
+equal = ["{lean} (ground pork|pork mince|minced pork)", "ground lean pork"]
+
+[food."ground lamb"]
+equal = ["{lean} (ground lamb|lamb mince|minced lamb)", "lean ground lamb"]
+
+[food."bacon"]
+equal = ["[lean|streaky|smoked|thick slab|thick-cut|sliced] bacon"]
+makes = ["(cooked|crisp|crumbled) bacon"]
+
+[food."ham"]
+equal = ["[lean|cubed|diced|chopped] ham"]
+forms = ["cooked ham", "deli ham"]
+kinds = ["smoked ham", "ham steak"]
+
+[food."sausage"]
+equal = ["[bulk] sausage", "sausage (link|meat)"]
+forms = ["[bulk] pork sausage"]
+kinds = [
+  "[hot|sweet|mild|bulk] italian sausage [link]",
+  "(smoked|breakfast|chorizo|andouille|polish|hot|ground) sausage",
+  "kielbasa", "bratwurst",
+]
+
+[food."italian sausage"]
+equal = ["bulk italian sausage"]
+forms = ["(hot|sweet|mild) italian sausage [link]"]
+
+[food."hot dog"]
+equal = ["frankfurter"]
+
+# ---------- seafood ----------
+
+[food."shrimp"]
+equal = [
+  "[fresh|raw|uncooked|frozen] {size} (shrimp|prawns|prawn)",
+  "{size} [raw|uncooked] (shrimp|prawns|prawn)",
+]
+forms = ["baby shrimp"]
+makes = ["cooked {size} (shrimp|prawns|prawn)"]
+
+[food."fish"]
+equal = ["fish fillet"]
+forms = ["white fish fillet"]
+kinds = [
+  "(tilapia|cod|cod fish|catfish|halibut|haddock|flounder|sole|red snapper) [fillet]",
+  "(salmon|mahi mahi|orange roughy|sea bass) [fillet]", "halibut steaks",
+]
+
+[food."salmon"]
+forms = ["salmon fillet", "salmon steak"]
+
+[food."tuna"]
+equal = [
+  "canned tuna", "tuna in (water|oil|olive oil|brine|spring water)",
+  "[light chunk|solid white|albacore|chunk light] tuna [in water|packed in water]",
+  "solid white tuna packed in water",
+]
+
+[food."crabmeat"]
+equal = ["[fresh|lump] crabmeat"]
+
+[food."crab"]
+kinds = ["crabmeat"]
+
+[food."scallops"]
+forms = ["(sea|bay) scallop"]
+
+[food."anchovy"]
+equal = ["anchovy fillet"]
+
+# ---------- eggs and dairy ----------
+
+[food."egg"]
+equal = ["{size} egg"]
+makes = ["egg white", "egg yolk", "(hard-boiled|hardboiled|hard-cooked|beaten) egg"]
+
+[food."hard-boiled egg"]
+equal = ["(hardboiled|hard-cooked|hard boiled) egg"]
+
+[food."milk"]
+forms = ["(skim|low-fat|nonfat|reduced-fat|2%|1%|2% low-fat|1% low-fat|semi-skimmed|full-cream) milk"]
+
+[food."powdered milk"]
+equal = [
+  "dry milk", "skim milk powder", "(nonfat dry|instant nonfat dry) milk powder", "non-fat powdered milk",
+]
+
+[food."evaporated milk"]
+equal = ["carnation evaporated milk"]
+forms = ["fat-free evaporated milk", "evaporated skim milk"]
+
+[food."sweetened condensed milk"]
+equal = ["eagle brand condensed milk", "condensed milk"]
+forms = ["{light} sweetened condensed milk"]
+
+[food."buttermilk"]
+forms = ["{light} buttermilk"]
+
+[food."cream"]
+equal = ["fresh cream"]
+forms = ["heavy cream", "single cream", "light cream"]
+
+[food."heavy cream"]
+equal = ["whipping cream", "double cream", "thickened cream", "35% cream"]
+makes = ["whipped cream"]
+
+[food."half-and-half"]
+forms = ["fat-free half-and-half"]
+
+[food."sour cream"]
+forms = ["{light} sour cream"]
+
+[food."cream cheese"]
+equal = ["philadelphia cream cheese", "soft cream cheese", "cream cheese spread"]
+forms = ["{light} cream cheese", "neufchatel cheese"]
+
+[food."butter"]
+equal = ["real butter", "sweet butter", "sweet unsalted butter"]
+forms = ["light butter"]
+makes = ["clarified butter"]
+
+[food."ghee"]
+equal = ["clarified butter"]
+
+[food."yogurt"]
+equal = ["yoghurt"]
+forms = ["plain yogurt"]
+kinds = ["greek yogurt"]
+
+[food."plain yogurt"]
+equal = ["natural (yogurt|yoghurt)"]
+forms = [
+  "plain {light} yogurt", "{light} plain yogurt", "{light} yogurt",
+]
+kinds = ["greek yogurt"]
+
+[food."greek yogurt"]
+forms = ["{light} greek yogurt", "fat free greek yogurt"]
+
+[food."vanilla yogurt"]
+forms = ["{light} vanilla yogurt"]
+
+[food."cheese"]
+equal = ["cheese slice"]
+kinds = [
+  "(cheddar|mozzarella|swiss|monterey jack|colby|american|provolone|gouda|gruyere|jarlsberg) cheese",
+  "(monterey jack pepper|colby-monterey jack|mexican blend|tasty|processed|jalapeno jack|havarti|muenster|fontina) cheese",
+  "monterey jack and cheddar cheese blend", "low-fat cheese",
+]
+
+[food."cheddar cheese"]
+equal = ["(medium|mild|medium sharp) cheddar [cheese]", "{cut} cheddar [cheese]", "tasty cheese"]
+forms = [
+  "(sharp|extra-sharp|extra sharp|white|old|sharp white|aged) cheddar [cheese]",
+  "{light} [sharp] cheddar cheese", "2% cheddar cheese",
+]
+
+[food."mozzarella cheese"]
+forms = ["(fresh|part-skim|part skim|2%) mozzarella [cheese]", "{light} mozzarella [cheese]"]
+
+[food."parmesan cheese"]
+equal = ["(fresh|fresh grated|freshly grated|shredded) parmesan [cheese]"]
+forms = ["parmigiano-reggiano cheese", "parmigiano", "{light} parmesan cheese"]
+
+[food."monterey jack cheese"]
+forms = ["{light} monterey jack cheese"]
+
+[food."swiss cheese"]
+forms = ["{light} swiss cheese"]
+
+[food."feta cheese"]
+forms = ["{light} feta cheese"]
+
+[food."cottage cheese"]
+forms = ["{light} cottage cheese", "(small curd|large curd|cream-style) cottage cheese"]
+
+[food."ricotta cheese"]
+forms = ["(part-skim|part skim|whole milk) ricotta cheese", "{light} ricotta cheese"]
+
+[food."goat cheese"]
+equal = ["chevre [cheese]", "[soft] fresh goat cheese"]
+
+[food."blue cheese"]
+kinds = ["gorgonzola [cheese]", "roquefort cheese", "stilton cheese"]
+
+[food."gruyere cheese"]
+equal = ["gruyere"]
+
+[food."fontina cheese"]
+equal = ["fontina"]
+
+[food."mascarpone cheese"]
+equal = ["mascarpone"]
+
+[food."romano cheese"]
+kinds = ["pecorino romano cheese"]
+
+# ---------- vegetables ----------
+
+[food."onion"]
+equal = ["{size} onion", "fresh onion", "{cut} onion", "{cut} (yellow|white) onion"]
+forms = ["red onion", "sweet onion", "spanish onion"]
+
+[food."red onion"]
+equal = ["purple onion", "{cut} red onion"]
+
+[food."sweet onion"]
+equal = ["vidalia onion", "yellow sweet onion"]
+
+[food."green onion"]
+equal = ["{cut} (green onion|scallion)", "green onions with top"]
+makes = ["(green onion|scallion) (top|bulb|bulbs)"]
+
+[food."garlic"]
+equal = [
+  "(head|bulb) of garlic", "[fresh] (minced|chopped|crushed|pressed) garlic [clove]",
+]
+
+[food."garlic powder"]
+equal = ["granulated garlic"]
+forms = ["garlic granules"]
+
+[food."tomatoes"]
+equal = ["fresh tomato"]
+forms = [
+  "(plum|roma|italian plum|beefsteak|vine-ripened|italian) tomato",
+  "chopped tomato", "diced tomato",
+]
+kinds = ["cherry tomatoes", "grape tomatoes"]
+
+[food."plum tomato"]
+equal = ["roma tomato", "italian plum tomato"]
+
+[food."cherry tomatoes"]
+equal = ["grape tomatoes"]
+
+[food."canned tomato"]
+equal = ["whole canned tomatoes", "canned whole tomatoes"]
+forms = ["diced tomato", "crushed tomatoes", "chopped tomato"]
+
+[food."diced tomato"]
+equal = ["diced tomatoes (with juice|in juice|undrained)", "(canned|no-salt-added) diced tomatoes"]
+
+[food."crushed tomatoes"]
+equal = ["crushed tomatoes in puree"]
+
+[food."tomato sauce"]
+equal = ["canned tomato sauce"]
+forms = ["no-salt-added tomato sauce"]
+
+[food."sun-dried tomato"]
+forms = ["sun-dried tomato packed in oil", "sun-dried tomatoes packed in oil"]
+
+[food."tomatoes and green chilies"]
+equal = [
+  "rotel", "rotel tomatoes", "ro-tel tomatoes", "rotel tomatoes & chilies",
+  "diced tomatoes with [mild] green chilies",
+]
+
+[food."carrot"]
+equal = ["{size} carrot", "(fresh|raw) carrot"]
+forms = ["baby carrots"]
+makes = ["{cut} carrot"]
+
+[food."celery"]
+equal = ["celery (stalk|stick)"]
+makes = ["{cut} celery"]
+
+[food."potato"]
+equal = ["{size} potato", "raw potatoes"]
+forms = [
+  "(russet|red|white|yukon gold|baking|idaho|boiling|new|small red|yellow) potato",
+]
+kinds = ["fingerling potato", "baby potatoes"]
+makes = ["mashed potatoes"]
+
+[food."new potato"]
+equal = ["(baby|tiny new|small new) potatoes"]
+forms = ["baby red potato"]
+
+[food."baking potato"]
+equal = ["russet potato", "idaho potato"]
+
+[food."sweet potato"]
+equal = ["kumara", "fresh sweet potato"]
+forms = ["yam"]
+makes = ["mashed sweet potato"]
+
+[food."bell pepper"]
+forms = ["(red|green|yellow|orange) bell pepper"]
+
+[food."green bell pepper"]
+equal = ["green pepper", "green capsicum", "(sweet green|green sweet) pepper", "{cut} green pepper"]
+
+[food."red bell pepper"]
+equal = ["red capsicum", "(sweet red|red sweet) pepper", "red sweet bell pepper"]
+
+[food."yellow bell pepper"]
+equal = ["yellow pepper", "yellow sweet pepper", "yellow capsicum"]
+
+[food."jalapeno"]
+equal = ["fresh jalapeno [pepper]", "jalapeno (chile|chili)"]
+
+[food."chili pepper"]
+equal = ["fresh chili pepper"]
+kinds = ["jalapeno", "serrano (pepper|chili)", "hot chili pepper", "red chili pepper"]
+
+[food."serrano pepper"]
+equal = ["serrano (chili|chile)"]
+
+[food."red chili pepper"]
+equal = ["red chile", "red chilies"]
+
+[food."green chili"]
+equal = ["green chili pepper"]
+forms = [
+  "(diced|chopped|canned|canned diced|mild|whole) green (chili|chile|chilies|chiles|chilis)",
+]
+
+[food."poblano pepper"]
+equal = ["poblano (chile|chili)"]
+
+[food."mushroom"]
+equal = ["fresh mushrooms", "{cut} mushroom", "whole mushroom"]
+forms = ["(button|white|white button) mushroom", "cremini mushroom"]
+kinds = [
+  "(portabella|shiitake|fresh shiitake|wild|baby portabella) mushroom", "mixed mushrooms",
+]
+makes = ["mushroom cap"]
+
+[food."button mushroom"]
+equal = ["white [button] mushroom"]
+
+[food."cremini mushroom"]
+equal = ["baby portabella mushrooms"]
+
+[food."shiitake mushroom"]
+equal = ["fresh shiitake mushroom"]
+forms = ["shiitake mushroom caps"]
+
+[food."portabella mushroom"]
+forms = ["portabella mushroom cap"]
+
+[food."spinach"]
+forms = ["fresh spinach", "frozen spinach"]
+
+[food."fresh spinach"]
+equal = ["spinach leaves", "fresh spinach leaves"]
+forms = ["baby spinach"]
+
+[food."baby spinach"]
+equal = ["[fresh] baby spinach [leaves]"]
+
+[food."frozen spinach"]
+equal = ["frozen chopped spinach"]
+
+[food."broccoli"]
+equal = ["fresh broccoli", "head of broccoli"]
+forms = ["broccoli floret", "frozen broccoli"]
+
+[food."broccoli floret"]
+equal = ["fresh broccoli florets"]
+
+[food."frozen broccoli"]
+equal = ["frozen (chopped broccoli|broccoli florets)"]
+
+[food."cauliflower"]
+equal = ["head cauliflower"]
+forms = ["cauliflower floret"]
+
+[food."cabbage"]
+equal = ["head of cabbage", "{cut} cabbage"]
+forms = ["green cabbage"]
+kinds = ["(red|savoy) cabbage"]
+makes = ["cabbage leaf"]
+
+[food."napa cabbage"]
+equal = ["chinese cabbage"]
+
+[food."bok choy"]
+forms = ["baby bok choy"]
+
+[food."lettuce"]
+equal = ["lettuce leaf", "head lettuce"]
+forms = [
+  "(romaine|iceberg|leaf|green leaf|red leaf|butter|bibb|boston) lettuce",
+]
+
+[food."romaine lettuce"]
+equal = ["romaine lettuce (leaf|hearts)"]
+
+[food."mixed salad green"]
+equal = ["salad greens", "mixed greens", "mixed baby greens", "baby greens"]
+
+[food."arugula"]
+equal = ["rocket", "baby arugula", "arugula leaf"]
+
+[food."cucumber"]
+equal = ["{size} cucumber", "{cut} cucumber"]
+forms = ["(english|seedless|lebanese) cucumber"]
+
+[food."zucchini"]
+equal = ["{size} zucchini", "{cut} zucchini", "fresh zucchini", "green zucchini"]
+
+[food."summer squash"]
+kinds = ["yellow squash", "zucchini"]
+
+[food."winter squash"]
+kinds = ["(butternut|acorn) squash"]
+
+[food."eggplant"]
+equal = ["{size} eggplant"]
+kinds = ["japanese eggplant"]
+
+[food."asparagus"]
+equal = ["[fresh] asparagus [spear]"]
+
+[food."green beans"]
+equal = ["string bean", "cut green beans"]
+forms = ["fresh green beans", "frozen green beans", "french style green bean"]
+
+[food."frozen green beans"]
+equal = ["frozen cut green beans"]
+
+[food."peas"]
+equal = ["green peas", "sweet peas"]
+forms = ["fresh peas", "frozen peas"]
+
+[food."frozen peas"]
+equal = ["frozen (green|baby|sweet) pea"]
+
+[food."snow peas"]
+equal = ["fresh snow pea"]
+
+[food."corn"]
+equal = ["corn kernel", "whole kernel corn", "kernel corn", "sweetcorn", "sweet corn"]
+forms = ["frozen corn", "fresh corn", "canned corn"]
+
+[food."frozen corn"]
+equal = ["frozen (corn kernels|whole kernel corn)"]
+
+[food."fresh corn"]
+equal = ["fresh corn kernels"]
+kinds = ["ears of corn", "corn on the cob"]
+
+[food."canned corn"]
+equal = ["canned corn niblet"]
+
+[food."cream-style corn"]
+equal = ["creamed corn"]
+
+[food."mixed vegetables"]
+forms = ["frozen [mixed] vegetables"]
+
+[food."brussels sprout"]
+equal = ["fresh brussels sprout"]
+
+[food."bean sprouts"]
+equal = ["fresh bean sprout", "mung bean sprouts"]
+
+[food."beet"]
+equal = ["beetroot"]
+
+[food."artichoke heart"]
+forms = ["(canned|frozen|water-packed) artichoke heart"]
+
+[food."fennel bulb"]
+equal = ["fennel"]
+
+[food."okra"]
+equal = ["fresh okra"]
+
+[food."rhubarb"]
+equal = ["fresh rhubarb"]
+
+[food."radish"]
+equal = ["red radish"]
+
+[food."olive"]
+kinds = ["(black|green|kalamata|ripe) olive"]
+
+[food."black olives"]
+equal = ["ripe olives", "(pitted|sliced) (black|ripe) olives", "pitted ripe olives"]
+
+[food."green olives"]
+kinds = ["(stuffed green|pimento stuffed|pimento-stuffed green) olive"]
+
+[food."pimiento"]
+equal = ["pimentos", "(diced|chopped) (pimiento|pimento)"]
+
+# ---------- fruit ----------
+
+[food."lemon"]
+equal = ["fresh lemon", "{size} lemon"]
+makes = [
+  "lemon (juice|zest|rind|peel|wedge|slice)", "fresh lemon (zest|rind|peel)",
+]
+
+[food."lemon zest"]
+equal = ["lemon (rind|peel)", "fresh lemon (zest|rind|peel)"]
+
+[food."lime"]
+makes = ["lime (juice|zest|rind|peel|wedge|slice)"]
+
+[food."lime zest"]
+equal = ["lime (rind|peel)", "fresh lime (zest|rind|peel)"]
+
+[food."orange"]
+equal = ["{size} orange"]
+forms = ["navel orange"]
+makes = ["orange (juice|zest|rind|peel|slice|section|wedge)"]
+
+[food."orange zest"]
+equal = ["orange (rind|peel)"]
+
+[food."apple"]
+equal = ["{size} apple"]
+forms = [
+  "(granny smith|tart|cooking|baking|red|green|golden delicious|red delicious|gala|fuji|mcintosh) apple",
+]
+makes = ["sliced apple"]
+
+[food."applesauce"]
+forms = ["unsweetened applesauce"]
+
+[food."banana"]
+equal = ["{size} banana"]
+forms = ["firm banana"]
+makes = ["mashed banana"]
+
+[food."pear"]
+forms = ["(bosc|bartlett|ripe) pear"]
+
+[food."peach"]
+forms = ["fresh peach", "frozen peaches", "canned peaches"]
+makes = ["peach slices"]
+
+[food."strawberry"]
+forms = ["frozen strawberries"]
+
+[food."frozen strawberries"]
+equal = ["frozen unsweetened strawberries"]
+
+[food."blueberries"]
+forms = ["frozen blueberries"]
+
+[food."raspberries"]
+equal = ["fresh raspberry"]
+forms = ["frozen raspberries"]
+
+[food."blackberry"]
+equal = ["fresh blackberries"]
+
+[food."cherries"]
+forms = ["fresh cherries", "sweet cherries"]
+
+[food."cranberries"]
+forms = ["fresh cranberries", "frozen cranberries"]
+
+[food."dried cranberries"]
+equal = ["craisins", "dried sweetened cranberries"]
+
+[food."berries"]
+kinds = ["strawberry", "blueberries", "raspberries", "blackberry", "mixed berry"]
+
+[food."grapes"]
+forms = ["seedless grapes", "(red|green) [seedless] grape", "(red|green) seedless grapes"]
+
+[food."mango"]
+equal = ["fresh mango"]
+
+[food."avocado"]
+equal = ["hass avocado", "{size} avocado"]
+
+[food."kiwi"]
+equal = ["kiwi fruit"]
+
+[food."pineapple"]
+forms = ["fresh pineapple", "pineapple chunk"]
+
+[food."pineapple chunk"]
+equal = ["pineapple chunks in juice", "pineapple tidbits"]
+
+[food."crushed pineapple"]
+equal = ["crushed pineapple (in|with) juice"]
+forms = ["unsweetened crushed canned pineapple"]
+
+[food."raisins"]
+equal = ["seedless raisin", "dark raisin"]
+forms = ["golden raisin", "sultana"]
+
+[food."dates"]
+equal = ["pitted dates", "dried dates"]
+
+[food."fig"]
+equal = ["fresh fig"]
+
+[food."pumpkin"]
+forms = ["canned pumpkin", "fresh pumpkin"]
+
+[food."canned pumpkin"]
+equal = ["pumpkin puree", "canned pumpkin puree", "solid pack pumpkin", "solid-pack pumpkin"]
+
+[food."mandarin orange"]
+equal = ["mandarin orange (segments|section)"]
+
+# ---------- herbs ----------
+# "basil" <-> fresh or dried, but fresh and dried don't count as each other.
+
+[food."basil"]
+forms = ["fresh basil", "dried basil"]
+
+[food."fresh basil"]
+equal = ["fresh basil (leaf|leaves|sprig)", "basil (leaves|leaf|sprig)", "sweet basil"]
+
+[food."dried basil"]
+equal = ["dry basil", "dried basil leaves"]
+
+[food."parsley"]
+forms = ["fresh parsley", "dried parsley"]
+
+[food."fresh parsley"]
+equal = [
+  "[fresh] (flat leaf|flat-leaf|italian|flat-leaf italian) parsley",
+  "parsley sprig", "fresh parsley (leaf|leaves|sprig)",
+]
+
+[food."dried parsley"]
+equal = ["parsley flakes", "dried parsley flakes"]
+
+[food."cilantro"]
+equal = [
+  "cilantro (leaf|leaves|sprig)", "fresh cilantro (leaf|leaves|stem|sprig)",
+  "fresh coriander [leaves]", "coriander leaves",
+]
+
+[food."thyme"]
+forms = ["fresh thyme", "dried thyme", "ground thyme"]
+
+[food."fresh thyme"]
+equal = ["fresh thyme (leaf|leave|leaves|sprig)"]
+
+[food."dried thyme"]
+equal = ["dried thyme leaves"]
+
+[food."oregano"]
+forms = ["fresh oregano", "dried oregano", "ground oregano"]
+
+[food."dried oregano"]
+equal = ["dry oregano", "dried oregano leaves"]
+
+[food."rosemary"]
+forms = ["fresh rosemary", "dried rosemary"]
+
+[food."fresh rosemary"]
+equal = ["fresh rosemary (leaf|leaves|sprig)", "rosemary sprig"]
+
+[food."dried rosemary"]
+equal = ["dried rosemary leaves"]
+
+[food."sage"]
+forms = ["fresh sage", "dried sage", "ground sage"]
+
+[food."fresh sage"]
+equal = ["fresh sage (leaf|leaves)", "sage leaf"]
+
+[food."dried sage"]
+equal = ["rubbed sage", "dried rubbed sage"]
+
+[food."mint"]
+forms = ["fresh mint", "dried mint"]
+
+[food."fresh mint"]
+equal = ["fresh mint (leaf|leaves|sprig)", "mint (leaf|leaves|sprig)"]
+
+[food."dill"]
+forms = ["fresh dill", "dried dill"]
+
+[food."fresh dill"]
+equal = ["fresh dill weed"]
+
+[food."dried dill"]
+equal = ["dried dill weed", "dill weed"]
+
+[food."tarragon"]
+forms = ["fresh tarragon", "dried tarragon"]
+
+[food."fresh tarragon"]
+equal = ["fresh tarragon leaves"]
+
+[food."marjoram"]
+forms = ["fresh marjoram", "dried marjoram"]
+
+[food."chives"]
+forms = ["fresh chives", "dried chives"]
+
+[food."bay leaf"]
+equal = ["dried bay leaf", "fresh bay leaf"]
+
+[food."italian seasoning"]
+equal = [
+  "dried italian seasoning", "italian herb seasoning", "dried italian herb seasoning",
+  "mixed italian herbs", "italian spices",
+]
+
+# ---------- spices and seasoning ----------
+
+[food."salt"]
+equal = ["(fine|coarse|flaked) sea salt", "fine salt", "iodized salt"]
+
+[food."black pepper"]
+equal = [
+  "coarse black pepper", "cracked pepper", "fresh cracked [black] pepper", "fresh black pepper",
+  "fresh pepper", "coarse ground [black] pepper",
+]
+forms = ["black peppercorns"]
+
+[food."black peppercorns"]
+equal = ["peppercorn", "whole black peppercorn"]
+
+[food."white pepper"]
+equal = ["(ground|fresh ground) white pepper"]
+
+[food."cayenne pepper"]
+equal = ["ground cayenne pepper", "cayenne powder", "ground red pepper", "red cayenne pepper"]
+
+[food."red pepper flakes"]
+equal = [
+  "[dried|hot|crushed] red pepper flakes", "dry crushed red pepper", 
+  "chili flakes", "(red chili|chili|hot|dried chili) pepper flakes",
+]
+
+[food."ginger"]
+forms = ["fresh ginger", "ground ginger"]
+
+[food."fresh ginger"]
+equal = ["gingerroot", "fresh gingerroot"]
+makes = ["minced ginger", "ginger paste"]
+
+[food."ground ginger"]
+equal = ["ginger powder", "powdered ginger", "dried ginger"]
+
+[food."cumin"]
+equal = ["cumin powder"]
+
+[food."cumin seed"]
+equal = ["whole cumin seed"]
+
+[food."turmeric"]
+equal = ["turmeric powder"]
+
+[food."ground coriander"]
+equal = ["coriander powder"]
+
+[food."ground cardamom"]
+equal = ["cardamom powder"]
+
+[food."cardamom pod"]
+equal = ["green cardamom pods"]
+
+[food."cardamom"]
+forms = ["ground cardamom", "cardamom pod"]
+
+[food."clove"]
+forms = ["whole cloves", "ground cloves"]
+
+[food."nutmeg"]
+equal = ["fresh nutmeg"]
+
+[food."paprika"]
+equal = ["ground paprika"]
+forms = ["sweet paprika", "hungarian paprika"]
+
+[food."sweet paprika"]
+equal = ["sweet hungarian paprika"]
+
+[food."dry mustard"]
+equal = ["mustard powder", "ground mustard", "dried mustard"]
+
+[food."curry powder"]
+forms = ["(mild|madras) curry powder"]
+
+[food."garam masala"]
+equal = ["garam masala powder"]
+
+[food."five-spice powder"]
+equal = ["chinese five spice powder"]
+
+[food."seasoning salt"]
+equal = ["season salt", "season-all salt", "lawry's seasoned salt"]
+
+[food."taco seasoning"]
+equal = ["taco seasoning mix"]
+
+[food."cinnamon sugar"]
+equal = ["cinnamon-sugar mixture"]
+
+[food."lemon pepper"]
+equal = ["(lemon pepper|lemon-pepper) seasoning"]
+
+[food."saffron"]
+equal = ["saffron (thread|strand)"]
+
+[food."onion flakes"]
+equal = ["dried onion flakes", "dried onion", "instant minced onion"]
+
+# ---------- pasta, rice, grains, bread ----------
+
+[food."pasta"]
+equal = ["dry pasta"]
+forms = [
+  "spaghetti", "linguine", "fettuccine", "macaroni", "penne", "vermicelli",
+  "(rigatoni|rotini|ziti|bow tie|farfalle|angel hair|shell) pasta",
+  "fusilli", "pasta shells", "spiral shaped pasta", "tri-color spiral pasta", "cavatappi pasta",
+]
+kinds = ["orzo pasta", "whole wheat pasta", "ditalini", "orecchiette"]
+makes = ["cooked pasta"]
+
+[food."spaghetti"]
+equal = ["spaghetti noodles"]
+forms = ["thin spaghetti", "whole wheat spaghetti"]
+makes = ["cooked pasta", "cooked spaghetti"]
+
+[food."fettuccine"]
+equal = ["fettuccine pasta"]
+
+[food."macaroni"]
+equal = ["elbow macaroni", "macaroni noodles"]
+makes = ["cooked macaroni", "cooked elbow macaroni"]
+
+[food."penne"]
+equal = ["[dry] penne pasta", "penne rigate"]
+
+[food."pasta shells"]
+equal = ["shell pasta"]
+forms = ["(small|medium) shell pasta", "medium pasta shell"]
+
+[food."lasagna noodle"]
+forms = ["no-boil lasagna noodles"]
+
+[food."egg noodles"]
+forms = ["(wide|medium) egg noodles"]
+makes = ["cooked egg noodles"]
+
+[food."noodles"]
+kinds = ["egg noodles", "(ramen|chinese|udon|soba|rice) noodles"]
+makes = ["cooked noodles"]
+
+[food."rice"]
+equal = ["uncooked rice", "raw rice"]
+forms = ["white rice", "long grain rice", "basmati rice", "jasmine rice"]
+kinds = ["brown rice", "(converted|instant|short-grain) rice"]
+makes = ["cooked rice"]
+
+[food."white rice"]
+makes = ["cooked rice", "cooked white rice"]
+
+[food."long grain rice"]
+equal = ["long-grain rice", "(long-grain|long grain) white rice"]
+makes = ["cooked rice", "cooked long-grain rice"]
+
+[food."basmati rice"]
+makes = ["cooked rice", "cooked basmati rice"]
+
+[food."brown rice"]
+equal = ["long grain brown rice"]
+forms = ["brown basmati rice"]
+makes = ["cooked rice", "cooked brown rice"]
+
+[food."cooked rice"]
+equal = ["steamed rice"]
+kinds = ["cooked (white|long-grain|basmati|brown|jasmine) rice"]
+
+[food."instant rice"]
+equal = ["minute rice"]
+
+[food."arborio rice"]
+equal = ["risotto rice"]
+
+[food."oats"]
+equal = ["oatmeal"]
+forms = ["rolled oats", "quick-cooking oats"]
+
+[food."rolled oats"]
+equal = ["old fashioned oats", "old-fashioned oatmeal", "quaker oats"]
+
+[food."quick-cooking oats"]
+equal = ["quick oats", "quick oatmeal", "quick-cooking oatmeal", "quick-cooking rolled oats"]
+
+[food."barley"]
+forms = ["pearl barley"]
+
+[food."cornmeal"]
+forms = ["(yellow|white) cornmeal"]
+
+[food."flour"]
+equal = [
+  "white flour", "all-purpose white flour", "sifted flour", "unsifted [all-purpose] flour",
+  "unbleached white flour",
+]
+kinds = ["bread flour"]
+
+[food."bread flour"]
+equal = ["white bread flour"]
+
+[food."self-rising flour"]
+equal = ["(self raising|self-raising|self rising) flour"]
+
+[food."chickpea flour"]
+equal = ["gram flour"]
+
+[food."semolina"]
+equal = ["semolina flour"]
+
+[food."bread"]
+forms = ["white bread", "sandwich bread"]
+kinds = [
+  "(french|italian|sourdough|whole wheat|rye|crusty|whole grain|country) bread", "french baguette",
+]
+makes = ["bread cubes", "toast"]
+
+[food."french bread"]
+equal = ["baguette", "french baguette"]
+
+[food."breadcrumbs"]
+forms = ["dry breadcrumbs", "fresh breadcrumb"]
+kinds = ["panko breadcrumbs"]
+
+[food."dry breadcrumbs"]
+equal = ["dried breadcrumbs", "plain breadcrumbs", "unseasoned breadcrumbs", "fine [dry] breadcrumbs", "fine dry breadcrumb"]
+
+[food."fresh breadcrumb"]
+equal = ["soft breadcrumbs", "fresh white breadcrumbs"]
+
+[food."italian seasoned breadcrumbs"]
+equal = ["italian breadcrumbs", "italian style breadcrumbs"]
+
+[food."tortilla"]
+forms = ["flour tortilla"]
+kinds = ["(corn|whole wheat) tortilla"]
+
+[food."flour tortilla"]
+equal = ["(8-inch|10-inch|burrito-size|12-inch|6-inch) flour tortillas"]
+
+[food."tortilla chips"]
+equal = ["corn tortilla chips"]
+forms = ["baked corn tortilla chips"]
+
+[food."pita bread"]
+equal = ["pita bread round"]
+forms = ["whole wheat pita bread"]
+
+[food."hamburger bun"]
+forms = ["whole wheat hamburger bun"]
+
+[food."cracker"]
+kinds = ["ritz cracker", "saltine crackers", "soda cracker", "buttery cracker"]
+
+[food."saltine crackers"]
+equal = ["saltine"]
+
+# ---------- beans, nuts, seeds ----------
+
+[food."chickpeas"]
+equal = ["canned chick-peas"]
+
+[food."beans"]
+kinds = [
+  "black beans", "kidney bean", "pinto beans", "cannellini beans", "navy beans", "white beans",
+  "great northern bean", "butter beans",
+]
+
+[food."black beans"]
+equal = ["canned black beans"]
+
+[food."kidney bean"]
+equal = ["red kidney beans", "dark red kidney beans"]
+
+[food."white beans"]
+equal = ["small white beans"]
+kinds = ["cannellini beans", "great northern bean", "navy beans"]
+
+[food."cannellini beans"]
+equal = ["cannellini", "white kidney beans"]
+
+[food."refried beans"]
+forms = ["fat-free refried beans"]
+
+[food."lentils"]
+equal = ["dry lentils", "dried lentils"]
+forms = ["brown lentils", "green lentil"]
+
+[food."red lentil"]
+equal = ["dried red lentils"]
+
+[food."tofu"]
+forms = ["firm tofu", "extra firm tofu"]
+kinds = ["soft tofu", "silken tofu"]
+
+# peanuts are left out on purpose
+[food."nuts"]
+kinds = ["walnuts", "pecans", "almonds", "cashews", "hazelnuts", "mixed nuts"]
+
+[food."walnuts"]
+equal = ["walnut (pieces|halves)", "{cut} walnuts"]
+makes = ["ground walnuts"]
+
+[food."pecans"]
+equal = ["pecan (pieces|halves)", "{cut} pecans"]
+makes = ["ground pecans"]
+
+[food."almonds"]
+equal = ["whole almond"]
+forms = ["(sliced|slivered|blanched|blanched slivered) almond"]
+makes = ["toasted almond", "ground almonds", "roasted almonds", "toasted sliced almonds"]
+
+[food."ground almonds"]
+equal = ["almond meal"]
+forms = ["almond flour"]
+
+[food."cashews"]
+equal = ["cashew nuts"]
+forms = ["(raw|roasted|salted|unsalted) cashews"]
+
+[food."peanuts"]
+forms = ["(salted|roasted|unsalted|dry roasted) peanuts"]
+
+[food."pistachios"]
+equal = ["pistachio nut"]
+
+[food."pumpkin seeds"]
+equal = ["pepitas"]
+
+[food."sesame seeds"]
+forms = ["white sesame seeds"]
+makes = ["toasted sesame seeds"]
+
+[food."flax seed"]
+forms = ["ground flax seed"]
+
+[food."ground flax seed"]
+equal = ["flax seed meal"]
+
+[food."coconut"]
+forms = ["shredded coconut", "flaked coconut"]
+
+[food."shredded coconut"]
+equal = ["desiccated coconut"]
+forms = ["(sweetened|unsweetened) coconut"]
+
+[food."flaked coconut"]
+equal = ["coconut flakes"]
+forms = ["sweetened flaked coconut", "unsweetened flaked coconut"]
+
+[food."peanut butter"]
+forms = ["(creamy|smooth|crunchy|chunky|natural-style) peanut butter", "{light} peanut butter"]
+
+[food."creamy peanut butter"]
+equal = ["smooth peanut butter"]
+
+[food."crunchy peanut butter"]
+equal = ["chunky peanut butter"]
+
+# ---------- oils, sauces, stock ----------
+
+[food."oil"]
+equal = ["cooking oil"]
+forms = ["vegetable oil"]
+kinds = ["olive oil"]
+
+[food."vegetable oil"]
+equal = ["salad oil"]
+forms = ["canola oil", "corn oil", "sunflower oil", "safflower oil"]
+
+[food."olive oil"]
+equal = ["(light|lite|pure) olive oil"]
+
+[food."sesame oil"]
+equal = ["sesame seed oil", "oriental sesame oil"]
+forms = ["(dark|toasted) sesame oil"]
+
+[food."cooking spray"]
+equal = ["nonstick cooking spray", "pam cooking spray"]
+forms = ["vegetable oil cooking spray"]
+
+[food."shortening"]
+equal = ["vegetable shortening", "crisco", "crisco shortening"]
+
+[food."chicken broth"]
+equal = ["chicken stock", "canned chicken broth"]
+forms = ["{salty} chicken (broth|stock)"]
+
+[food."beef broth"]
+equal = ["beef stock"]
+forms = ["{salty} beef (broth|stock)"]
+
+[food."vegetable broth"]
+equal = ["vegetable stock"]
+forms = ["{salty} vegetable (broth|stock)"]
+
+[food."broth"]
+equal = ["stock"]
+kinds = ["chicken broth", "beef broth", "vegetable broth"]
+
+[food."chicken bouillon cube"]
+equal = ["chicken stock cube"]
+
+[food."chicken bouillon granule"]
+equal = ["instant chicken bouillon [granules]", "chicken (bouillon|stock) powder"]
+
+[food."chicken bouillon"]
+forms = ["chicken bouillon cube", "chicken bouillon granule"]
+
+[food."beef bouillon"]
+forms = ["beef bouillon cube", "beef bouillon granules"]
+
+[food."vegetable bouillon cube"]
+equal = ["vegetable stock cube"]
+
+[food."cream of mushroom soup"]
+equal = ["condensed cream of mushroom soup", "campbell's cream of mushroom soup"]
+forms = ["{light} cream of mushroom soup"]
+
+[food."cream of chicken soup"]
+equal = ["condensed cream of chicken soup"]
+
+[food."cream of celery soup"]
+equal = ["condensed cream of celery soup"]
+
+[food."tomato soup"]
+equal = ["condensed tomato soup"]
+
+[food."soy sauce"]
+equal = ["soya sauce"]
+forms = [
+  "(light|dark|low sodium|low-sodium|reduced sodium|reduced-sodium) soy sauce",
+]
+
+[food."tamari"]
+equal = ["tamari soy sauce"]
+
+[food."fish sauce"]
+equal = ["thai fish sauce"]
+
+[food."ketchup"]
+equal = ["tomato ketchup"]
+
+[food."mayonnaise"]
+equal = ["hellmann's mayonnaise"]
+forms = ["{light} mayonnaise", "reduced-calorie mayonnaise"]
+
+[food."miracle whip"]
+forms = ["miracle whip light"]
+
+[food."mustard"]
+equal = ["prepared mustard"]
+forms = ["yellow mustard"]
+kinds = ["dijon mustard", "spicy brown mustard"]
+
+[food."yellow mustard"]
+equal = ["prepared yellow mustard"]
+
+[food."dijon mustard"]
+equal = ["dijon-style mustard"]
+
+[food."whole grain mustard"]
+equal = ["(grainy|coarse grain|wholegrain) mustard"]
+
+[food."hot sauce"]
+equal = ["hot pepper sauce", "bottled hot pepper sauce"]
+forms = ["tabasco sauce"]
+kinds = ["louisiana hot sauce", "frank's red hot sauce"]
+
+[food."salsa"]
+forms = ["(mild|hot|chunky|thick & chunky) salsa", "picante sauce"]
+
+[food."spaghetti sauce"]
+equal = ["pasta sauce"]
+forms = ["marinara sauce"]
+
+[food."pesto sauce"]
+equal = ["basil pesto"]
+
+[food."vinegar"]
+forms = ["white vinegar"]
+kinds = ["cider vinegar", "(red wine|white wine) vinegar"]
+
+[food."white vinegar"]
+equal = ["distilled white vinegar"]
+
+[food."cider vinegar"]
+equal = ["apple cider vinegar"]
+
+[food."rice vinegar"]
+equal = ["rice wine vinegar"]
+
+[food."wine vinegar"]
+kinds = ["(red wine|white wine) vinegar"]
+
+[food."white wine"]
+forms = ["dry white wine"]
+
+[food."red wine"]
+forms = ["dry red wine"]
+
+[food."wine"]
+kinds = ["white wine", "red wine"]
+
+[food."sherry wine"]
+forms = ["dry sherry"]
+
+[food."rum"]
+forms = ["light rum", "dark rum"]
+
+[food."light rum"]
+equal = ["white rum"]
+
+[food."orange liqueur"]
+equal = ["orange-flavored liqueur"]
+kinds = ["triple sec", "cointreau liqueur", "grand marnier"]
+
+# ---------- baking and sweet ----------
+
+[food."sugar"]
+forms = ["superfine sugar"]
+
+[food."brown sugar"]
+forms = [
+  "(light|dark|golden|soft|light-) brown sugar", "light-brown sugar",
+]
+
+[food."honey"]
+equal = ["(liquid|clear|raw) honey"]
+
+[food."maple syrup"]
+equal = ["(pure|real|pure maple|real maple) maple syrup", "pure maple syrup"]
+
+[food."molasses"]
+forms = ["(light|dark|unsulphured) molasses"]
+
+[food."corn syrup"]
+forms = ["light corn syrup", "dark corn syrup"]
+
+[food."light corn syrup"]
+equal = ["white corn syrup", "light karo syrup"]
+
+[food."vanilla"]
+equal = ["vanilla (essence|flavoring)"]
+
+[food."almond extract"]
+equal = ["almond (essence|flavoring)"]
+
+[food."baking powder"]
+equal = ["double-acting baking powder"]
+
+[food."yeast"]
+equal = ["dried yeast", "dry yeast"]
+forms = ["active dry yeast", "instant yeast"]
+
+[food."active dry yeast"]
+equal = ["dry active yeast"]
+
+[food."instant yeast"]
+equal = ["fast rising yeast", "fast rise yeast", "fast-rising active dry yeast", "bread machine yeast"]
+
+[food."cocoa"]
+equal = [
+  "cocoa powder", "baking cocoa", "unsweetened cocoa [powder]", "unsweetened baking cocoa",
+]
+forms = ["dutch-processed cocoa powder"]
+
+[food."chocolate chips"]
+forms = ["semi-sweet chocolate chips"]
+kinds = ["milk chocolate chips", "dark chocolate chips", "mini chocolate chip"]
+
+[food."semi-sweet chocolate chips"]
+equal = ["semisweet chocolate (morsel|chips)"]
+forms = ["miniature semisweet chocolate chips", "semisweet mini chocolate chips"]
+
+[food."mini chocolate chip"]
+equal = ["miniature chocolate chip"]
+
+[food."semisweet chocolate"]
+equal = [
+  "semi-sweet chocolate baking square", "semisweet chocolate (piece|chunk)",
+  "semisweet baking chocolate",
+]
+
+[food."unsweetened chocolate"]
+equal = ["unsweetened chocolate square", "unsweetened baking chocolate"]
+
+[food."chocolate"]
+kinds = ["(semisweet|dark|milk|bittersweet) chocolate"]
+
+[food."miniature marshmallow"]
+equal = ["mini marshmallows"]
+
+[food."marshmallow creme"]
+equal = ["marshmallow cream"]
+
+[food."whipped topping"]
+equal = ["cool whip", "cool whip topping", "frozen whipped topping"]
+forms = [
+  "cool whip (lite|free)", "fat-free cool whip", "(light|fat-free) whipped topping",
+]
+
+[food."pie crust"]
+equal = ["pie shell", "pie pastry"]
+forms = ["unbaked pie shell", "refrigerated pie crust", "(9 inch|9-inch) pie shell"]
+
+[food."phyllo dough"]
+equal = ["phyllo pastry", "phyllo pastry sheet"]
+
+[food."puff pastry"]
+forms = ["frozen puff pastry", "puff pastry sheet"]
+
+[food."bisquick"]
+equal = ["bisquick baking mix"]
+
+# ---------- water, drinks ----------
+
+[food."water"]
+equal = ["tap water"]
+makes = ["ice", "ice cube"]
+
+[food."ice"]
+equal = ["ice cube"]
+
+[food."coffee"]
+forms = ["brewed coffee"]
+
+[food."brewed coffee"]
+equal = ["hot coffee"]
+forms = ["strong coffee"]
+
+[food."club soda"]
+equal = ["soda water", "sparkling water", "seltzer water"]
+
+[food."cola"]
+equal = ["coke", "coca-cola"]

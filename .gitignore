@@ -1,0 +1,10 @@
+# raw data and recipes.db are too big for GitHub. The site only needs docs/data/.
+/data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.claude/
+
+# saved outputs contain local paths
+recipe_recommender.ipynb

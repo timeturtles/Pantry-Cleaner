@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Find recipes that use up what's already in your kitchen.">
+  <title>Pantry Cleaner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">Pantry Cleaner</a>
+    <nav>
+      <a id="nav-search" href="#">Search</a>
+      <a id="nav-saved" href="#saved">Saved (<span id="saved-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <p id="status" class="status" role="status">Loading recipes…</p>
+
+  <main id="search-view" class="layout" hidden>
+    <aside class="inputs">
+      <div id="shared-banner" class="banner" hidden>
+        <p>You're viewing a shared search. Your own pantry hasn't been changed.</p>
+        <div class="row">
+          <button id="shared-keep" type="button">Use as mine</button>
+          <button id="shared-leave" type="button" class="quiet">Back to mine</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2><label for="pantry-input">1. What do you have?</label></h2>
+        <div class="combo">
+          <input id="pantry-input" type="text" role="combobox" autocomplete="off" aria-autocomplete="list"
+                 aria-expanded="false" aria-controls="pantry-list" placeholder="Start typing, like “br”">
+          <ul id="pantry-list" class="suggestions" role="listbox" aria-label="Matching ingredients" hidden></ul>
+        </div>
+        <ul id="pantry-chips" class="chips" aria-label="Your ingredients"></ul>
+        <button id="pantry-clear" type="button" class="link" hidden>Clear all</button>
+
+        <details id="staples" open>
+          <summary>I always have these (<span id="staples-count">0</span>)</summary>
+          <label class="check">
+            <input id="staples-on" type="checkbox"> Count these as ingredients I have
+          </label>
+          <div class="combo">
+            <input id="staples-input" type="text" role="combobox" autocomplete="off" aria-autocomplete="list"
+                   aria-expanded="false" aria-controls="staples-list" aria-label="Add a staple"
+                   placeholder="Add a staple">
+            <ul id="staples-list" class="suggestions" role="listbox" aria-label="Matching staples" hidden></ul>
+          </div>
+          <ul id="staples-chips" class="chips" aria-label="Your staples"></ul>
+          <button id="staples-reset" type="button" class="link">Reset to defaults</button>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>2. Narrow it down</h2>
+        <label class="check">
+          <input id="related" type="checkbox" aria-describedby="related-help">
+          <span>Match similar ingredients</span>
+          <small id="related-total"></small>
+        </label>
+        <p id="related-help" class="note hint">
+          Chicken counts for chicken breast, and cheddar counts as cheese. Swaps are always shown.
+        </p>
+        <fieldset id="missing">
+          <legend>How much leeway?</legend>
+        </fieldset>
+        <div class="filters">
+          <label>Rating <select id="filter-rating"></select></label>
+          <label>Number of ratings <select id="filter-count"></select></label>
+          <label>Time to cook <select id="filter-time"></select></label>
+          <label>Category <select id="filter-category"></select></label>
+        </div>
+        <button id="filters-clear" type="button" class="link">Clear filters</button>
+      </section>
+    </aside>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 id="results-title" aria-live="polite"></h2>
+        <div id="results-tools" class="row">
+          <label class="inline">Sort <select id="sort"></select></label>
+          <button id="share-search" type="button" class="quiet">Share search</button>
+        </div>
+      </div>
+      <div id="results-empty" class="empty"></div>
+      <ul id="results-list" class="recipes"></ul>
+      <button id="more" type="button" class="more" hidden>Show more</button>
+    </section>
+  </main>
+
+  <main id="saved-view" class="saved" hidden>
+    <h2>Saved recipes</h2>
+    <p class="note">Saved in this browser only.</p>
+    <p id="saved-empty" class="empty">Nothing saved yet. Press Save on any recipe to keep it here.</p>
+    <ul id="saved-list" class="recipes"></ul>
+  </main>
+
+  <dialog id="recipe" aria-labelledby="recipe-title">
+    <button id="recipe-close" type="button" class="close" aria-label="Close">×</button>
+    <h2 id="recipe-title"></h2>
+    <p id="recipe-meta" class="meta"></p>
+    <ul id="recipe-ingredients" class="checklist"></ul>
+    <p class="note">
+      Ingredient lists are user-submitted and sometimes incomplete.
+      If you have an allergy, read the full recipe before cooking.
+    </p>
+    <div id="recipe-actions" class="row"></div>
+  </dialog>
+
+  <dialog id="copy" aria-labelledby="copy-title">
+    <button id="copy-close" type="button" class="close" aria-label="Close">×</button>
+    <h2 id="copy-title">Copy this link</h2>
+    <input id="copy-text" type="text" readonly aria-label="Link to share">
+  </dialog>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <footer class="note">
+    Recipe data comes from a research dataset of Food.com recipes (up to 2018). Not affiliated with Food.com.
+    Ingredient lists may be incomplete, so don't rely on this site for allergy or diet safety.
+  </footer>
+  <noscript>This site needs JavaScript to search recipes.</noscript>
+</body>
+</html>
